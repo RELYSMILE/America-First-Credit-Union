@@ -14,7 +14,7 @@ const Signup: React.FC = () => {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', country: 'US',
+    name: '', email: '', phone: '', country: 'US', state: '',
     password: '', confirm: '', pin: '', confirmPin: '',
     accountType: 'savings'
   });
@@ -26,6 +26,7 @@ const Signup: React.FC = () => {
     if (!form.name.trim()) return 'Name is required';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return 'Invalid email';
     if (form.phone.length < 6) return 'Invalid phone number';
+    if (!form.state.trim()) return 'State is required';
     return null;
   };
   const validateStep2 = () => {
@@ -68,6 +69,7 @@ const submit = async () => {
       email: form.email,
       phone: form.phone,
       country: form.country,
+      state: form.state,
       account_type: form.accountType,
       account_number: accountNumber,
       bank_name: "TrustBankPlc",
@@ -154,18 +156,32 @@ const submit = async () => {
                     <input type="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} placeholder={`${selectedCountry?.dial} 555 123 4567`}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-[tomato] focus:ring-2 focus:ring-[tomato]/20 outline-none" />
                   </div>
+                  <div className="col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                  <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                    Account Type
-                  </label>
-                  <select
-                    value={form.accountType}
-                    onChange={(e) => update('accountType', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-[tomato] focus:ring-2 focus:ring-[tomato]/20 outline-none"
-                  >
-                    <option value="savings">Savings</option>
-                    <option value="current">Current</option>
-                  </select>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                      Account Type
+                    </label>
+                    <select
+                      value={form.accountType}
+                      onChange={(e) => update('accountType', e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-[tomato] focus:ring-2 focus:ring-[tomato]/20 outline-none"
+                    >
+                      <option value="savings">Savings</option>
+                      <option value="current">Current</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                      State
+                    </label>
+                    <input
+                      type="text"
+                      value={form.state}
+                      onChange={(e) => update('state', e.target.value)}
+                      placeholder="e.g. California"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-[tomato] focus:ring-2 focus:ring-[tomato]/20 outline-none"
+                    />
+                  </div>
                 </div>
                 </div>
               </div>
@@ -207,6 +223,7 @@ const submit = async () => {
                 <Row label="Full Name" value={form.name} />
                 <Row label="Email" value={form.email} />
                 <Row label="Phone" value={`${selectedCountry?.dial} ${form.phone}`} />
+                <Row label="State" value={form.state} />
                 <Row label="Account Type" value={form.accountType} />
                 <Row label="Country" value={`${selectedCountry?.flag} ${selectedCountry?.name}`} />
                 <Row label="Password" value={'•'.repeat(form.password.length)} />

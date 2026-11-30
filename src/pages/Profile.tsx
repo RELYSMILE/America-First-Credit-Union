@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardLayout from '@/components/DashboardLayout';
-import { User, Mail, Phone, Globe, CreditCard, Calendar, Shield } from 'lucide-react';
+import { User, Mail, Phone, Globe, CreditCard, Calendar, Shield, MapPin  } from 'lucide-react';
 import { countries } from '@/lib/countries';
 import defaultAvatar from '../assets/avatar.png';
 
@@ -15,6 +15,7 @@ const Profile: React.FC = () => {
     { icon: Mail, label: 'Email', value: user.email },
     { icon: Phone, label: 'Phone', value: user.phone || 'Not set' },
     { icon: Globe, label: 'Country', value: country ? `${country.flag} ${country.name}` : user.country || '—' },
+    { icon: MapPin, label: 'State', value: user.state || 'Not set' },
     { icon: CreditCard, label: 'Account Number', value: user.account_number },
     { icon: Shield, label: 'Bank', value: user.bank_name },
     { icon: Calendar, label: 'Member Since', value: '05/16/2010' }
