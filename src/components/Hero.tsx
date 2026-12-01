@@ -44,7 +44,8 @@ const Hero: React.FC = () => {
           <div className="mt-10 flex flex-wrap gap-4">
   {/* Login Button - Different Color */}
   <Link
-    to="/login-page"
+  // to="/login-page"
+    to="/login"
     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
                bg-white text-[#0b24f3] border border-[#0b24f3]/20
                hover:bg-[#0b24f3] hover:text-white
